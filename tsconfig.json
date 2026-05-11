@@ -1,0 +1,13 @@
+{
+  "files": [],
+  "references": [
+    { "path": "./packages/shared" },
+    { "path": "./packages/mcp-soc-tools" },
+    { "path": "./packages/agent-core" },
+    { "path": "./packages/db" },
+    { "path": "./packages/queue" },
+    { "path": "./apps/replay" },
+    { "path": "./apps/eval" },
+    { "path": "./apps/worker" }
+  ]
+}

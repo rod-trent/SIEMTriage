@@ -1,0 +1,13 @@
+[
+  {
+    "id": "alert-001-a",
+    "title": "Multiple failed sign-ins for user",
+    "severity": "Medium",
+    "productName": "Azure Sentinel",
+    "tactics": ["CredentialAccess"],
+    "techniques": ["T1110"],
+    "description": "8 BadPassword failures followed by a successful sign-in for alice@contoso.com from 73.45.118.22.",
+    "startTimeUtc": "2026-05-10T14:18:00Z",
+    "endTimeUtc": "2026-05-10T14:30:00Z"
+  }
+]

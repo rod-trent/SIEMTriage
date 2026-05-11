@@ -1,0 +1,16 @@
+{
+  "name": "@triage/replay",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "bin": {
+    "triage-replay": "./src/index.ts"
+  },
+  "dependencies": {
+    "@triage/agent-core": "*",
+    "@triage/shared": "*"
+  }
+}

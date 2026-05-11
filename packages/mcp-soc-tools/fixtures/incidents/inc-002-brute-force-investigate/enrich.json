@@ -1,0 +1,49 @@
+[
+  {
+    "match": ["45.95.169.184"],
+    "notes": "Known-bad IP, hosted on bulletproof provider, active credential-stuffing campaign.",
+    "response": {
+      "indicator": "45.95.169.184",
+      "indicatorType": "ip",
+      "reputation": "malicious",
+      "sources": [
+        { "name": "GreyNoise", "verdict": "malicious", "detail": "Tagged: M365 Credential Stuffer, IMAP Bruteforce" },
+        { "name": "AbuseIPDB", "verdict": "malicious", "detail": "1,847 reports, confidence 100%, categories: Brute-Force, Web App Attack" },
+        { "name": "VirusTotal", "verdict": "suspicious", "detail": "12/89 vendors flag as malicious" },
+        { "name": "MS Threat Intel", "verdict": "malicious", "detail": "Indicator in 'AADCredentialStuffing' feed, last updated 2026-05-09" }
+      ],
+      "details": {
+        "asn": "AS9009",
+        "asnName": "M247 Ltd",
+        "country": "NL",
+        "city": "Amsterdam",
+        "isResidential": false,
+        "isHostingProvider": true
+      }
+    }
+  },
+  {
+    "match": ["svc-backup@contoso.com"],
+    "notes": "Service account, NO MFA, has SharePoint Sites.Read.All. This is the breach vector.",
+    "response": {
+      "userPrincipalName": "svc-backup@contoso.com",
+      "displayName": "Backup Service Account",
+      "department": "IT",
+      "riskyUserScore": "high",
+      "riskState": "atRisk",
+      "mfa": {
+        "registered": false,
+        "methods": []
+      },
+      "lastPasswordChangeUtc": "2024-03-12T00:00:00Z",
+      "recentSignins": {
+        "last30Days": 4,
+        "distinctIps": 1,
+        "distinctCountries": ["US"],
+        "topIps": ["10.42.x.x (internal)"]
+      },
+      "groups": ["Service Accounts", "SharePoint Sites.Read.All"],
+      "notes": "Account has not had a password rotation in 14 months. No conditional access policy applies (excluded as service account)."
+    }
+  }
+]

@@ -1,0 +1,15 @@
+{
+  "name": "@triage/agent-core",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "exports": {
+    ".": "./src/index.ts"
+  },
+  "dependencies": {
+    "@anthropic-ai/claude-agent-sdk": "^0.2.138",
+    "@triage/shared": "*",
+    "@triage/mcp-soc-tools": "*",
+    "zod": "^4.0.0"
+  }
+}

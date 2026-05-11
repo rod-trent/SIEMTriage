@@ -1,0 +1,13 @@
+[
+  {
+    "id": "alert-002-a",
+    "title": "Password spray attempts from single IP",
+    "severity": "High",
+    "productName": "Azure Sentinel",
+    "tactics": ["CredentialAccess"],
+    "techniques": ["T1110.003"],
+    "description": "~200 sign-in attempts from 45.95.169.184 against 7 distinct UPNs in 28 minutes, one successful.",
+    "startTimeUtc": "2026-05-11T03:14:00Z",
+    "endTimeUtc": "2026-05-11T03:42:00Z"
+  }
+]

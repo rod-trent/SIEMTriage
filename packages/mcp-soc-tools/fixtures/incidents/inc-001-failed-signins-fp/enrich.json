@@ -1,0 +1,47 @@
+[
+  {
+    "match": ["73.45.118.22"],
+    "notes": "Residential US Comcast IP. Clean reputation. Used by alice for months.",
+    "response": {
+      "indicator": "73.45.118.22",
+      "indicatorType": "ip",
+      "reputation": "benign",
+      "sources": [
+        { "name": "GreyNoise", "verdict": "benign", "detail": "Not seen scanning the internet" },
+        { "name": "AbuseIPDB", "verdict": "benign", "detail": "0 reports in the last 90 days, confidence 0%" },
+        { "name": "VirusTotal", "verdict": "benign", "detail": "0/89 vendors flag" },
+        { "name": "MS Threat Intel", "verdict": "benign", "detail": "No indicators" }
+      ],
+      "details": {
+        "asn": "AS7922",
+        "asnName": "Comcast Cable",
+        "country": "US",
+        "city": "Seattle, WA",
+        "isResidential": true
+      }
+    }
+  },
+  {
+    "match": ["alice@contoso.com"],
+    "notes": "Low-risk user. MFA enrolled. Pattern is consistent with the org's typical 9-5 user.",
+    "response": {
+      "userPrincipalName": "alice@contoso.com",
+      "displayName": "Alice Nguyen",
+      "department": "Marketing",
+      "riskyUserScore": "none",
+      "riskState": "none",
+      "mfa": {
+        "registered": true,
+        "methods": ["microsoftAuthenticator", "phone"]
+      },
+      "lastPasswordResetUtc": "2026-05-10T14:28:51Z",
+      "recentSignins": {
+        "last30Days": 41,
+        "distinctIps": 2,
+        "distinctCountries": ["US"],
+        "topIps": ["73.45.118.22", "204.x.x.x (office)"]
+      },
+      "groups": ["All Employees", "Marketing", "M365 E5 Users"]
+    }
+  }
+]

@@ -1,0 +1,49 @@
+[
+  {
+    "match": ["signinlogs", "alice"],
+    "notes": "Sign-in history for alice. Shows 8 BadPassword then 1 Success (post-MFA challenge) from same IP.",
+    "response": {
+      "table": "SigninLogs",
+      "columns": ["TimeGenerated", "UserPrincipalName", "IPAddress", "ResultType", "ResultDescription", "ConditionalAccessStatus", "AuthenticationRequirement"],
+      "rowCount": 9,
+      "truncated": false,
+      "rows": [
+        ["2026-05-10T14:18:02Z", "alice@contoso.com", "73.45.118.22", "50126", "Invalid username or password", "notApplied", "singleFactorAuthentication"],
+        ["2026-05-10T14:19:14Z", "alice@contoso.com", "73.45.118.22", "50126", "Invalid username or password", "notApplied", "singleFactorAuthentication"],
+        ["2026-05-10T14:20:31Z", "alice@contoso.com", "73.45.118.22", "50126", "Invalid username or password", "notApplied", "singleFactorAuthentication"],
+        ["2026-05-10T14:21:55Z", "alice@contoso.com", "73.45.118.22", "50126", "Invalid username or password", "notApplied", "singleFactorAuthentication"],
+        ["2026-05-10T14:23:08Z", "alice@contoso.com", "73.45.118.22", "50126", "Invalid username or password", "notApplied", "singleFactorAuthentication"],
+        ["2026-05-10T14:24:42Z", "alice@contoso.com", "73.45.118.22", "50126", "Invalid username or password", "notApplied", "singleFactorAuthentication"],
+        ["2026-05-10T14:26:00Z", "alice@contoso.com", "73.45.118.22", "50126", "Invalid username or password", "notApplied", "singleFactorAuthentication"],
+        ["2026-05-10T14:27:17Z", "alice@contoso.com", "73.45.118.22", "50126", "Invalid username or password", "notApplied", "singleFactorAuthentication"],
+        ["2026-05-10T14:30:08Z", "alice@contoso.com", "73.45.118.22", "0", "Success", "success", "multiFactorAuthentication"]
+      ]
+    }
+  },
+  {
+    "match": ["auditlogs", "password"],
+    "notes": "Audit log: alice performed a self-service password reset between the failures and the success.",
+    "response": {
+      "table": "AuditLogs",
+      "columns": ["TimeGenerated", "OperationName", "UserPrincipalName", "Result", "InitiatedBy", "TargetResource"],
+      "rowCount": 1,
+      "truncated": false,
+      "rows": [
+        ["2026-05-10T14:28:51Z", "Reset password (self-service)", "alice@contoso.com", "success", "alice@contoso.com", "alice@contoso.com"]
+      ]
+    }
+  },
+  {
+    "match": ["signinlogs", "73.45.118.22"],
+    "notes": "Historical sign-ins from 73.45.118.22 — exclusively alice, exclusively successful before today.",
+    "response": {
+      "table": "SigninLogs",
+      "columns": ["TimeGenerated", "UserPrincipalName", "IPAddress", "ResultType", "Count"],
+      "rowCount": 1,
+      "truncated": false,
+      "rows": [
+        ["last 90 days", "alice@contoso.com", "73.45.118.22", "0", 412]
+      ]
+    }
+  }
+]

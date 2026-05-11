@@ -1,0 +1,13 @@
+[
+  {
+    "match": [],
+    "notes": "No XDR data relevant to this identity-only incident.",
+    "response": {
+      "table": "IdentityLogonEvents",
+      "columns": ["TimeGenerated", "AccountUpn", "Result"],
+      "rowCount": 0,
+      "truncated": false,
+      "rows": []
+    }
+  }
+]

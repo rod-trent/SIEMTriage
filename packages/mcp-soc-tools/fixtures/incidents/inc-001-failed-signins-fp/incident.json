@@ -1,0 +1,29 @@
+{
+  "id": "inc-001-failed-signins-fp",
+  "title": "Multiple failed sign-ins for user alice@contoso.com",
+  "severity": "Medium",
+  "status": "New",
+  "createdTimeUtc": "2026-05-10T14:32:11Z",
+  "lastModifiedTimeUtc": "2026-05-10T14:32:11Z",
+  "description": "Sentinel Analytics Rule 'Sign-in failures spike' fired: 8 failed sign-ins for a single user in 12 minutes, followed by a successful sign-in.",
+  "owner": null,
+  "source": "Sentinel",
+  "tactics": ["CredentialAccess"],
+  "alerts": [
+    {
+      "id": "alert-001-a",
+      "title": "Multiple failed sign-ins for user",
+      "severity": "Medium",
+      "productName": "Azure Sentinel",
+      "tactics": ["CredentialAccess"],
+      "techniques": ["T1110"],
+      "description": "8 BadPassword failures followed by a successful sign-in for alice@contoso.com from 73.45.118.22.",
+      "startTimeUtc": "2026-05-10T14:18:00Z",
+      "endTimeUtc": "2026-05-10T14:30:00Z"
+    }
+  ],
+  "entities": [
+    { "kind": "account", "value": "alice@contoso.com", "attributes": { "objectId": "5f1e..." } },
+    { "kind": "ip", "value": "73.45.118.22" }
+  ]
+}

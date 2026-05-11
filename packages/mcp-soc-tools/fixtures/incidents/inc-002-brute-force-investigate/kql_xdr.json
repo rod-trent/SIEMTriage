@@ -1,0 +1,12 @@
+[
+  {
+    "match": [],
+    "response": {
+      "table": "IdentityLogonEvents",
+      "columns": [],
+      "rowCount": 0,
+      "truncated": false,
+      "rows": []
+    }
+  }
+]

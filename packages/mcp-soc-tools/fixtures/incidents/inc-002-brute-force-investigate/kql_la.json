@@ -1,0 +1,50 @@
+[
+  {
+    "match": ["signinlogs", "45.95.169.184"],
+    "notes": "Sign-in attempts from the source IP — 198 failures across 7 UPNs, 1 success on svc-backup.",
+    "response": {
+      "table": "SigninLogs",
+      "columns": ["UserPrincipalName", "ResultType", "AttemptCount", "FirstSeen", "LastSeen"],
+      "rowCount": 8,
+      "truncated": false,
+      "rows": [
+        ["admin@contoso.com", "50126", 38, "2026-05-11T03:14:11Z", "2026-05-11T03:41:47Z"],
+        ["administrator@contoso.com", "50126", 29, "2026-05-11T03:14:23Z", "2026-05-11T03:41:55Z"],
+        ["svc-backup@contoso.com", "50126", 31, "2026-05-11T03:15:01Z", "2026-05-11T03:31:11Z"],
+        ["svc-backup@contoso.com", "0", 1, "2026-05-11T03:31:42Z", "2026-05-11T03:31:42Z"],
+        ["j.smith@contoso.com", "50126", 22, "2026-05-11T03:16:00Z", "2026-05-11T03:40:08Z"],
+        ["help@contoso.com", "50126", 26, "2026-05-11T03:17:11Z", "2026-05-11T03:42:00Z"],
+        ["test@contoso.com", "50126", 24, "2026-05-11T03:18:09Z", "2026-05-11T03:40:48Z"],
+        ["it@contoso.com", "50126", 28, "2026-05-11T03:19:22Z", "2026-05-11T03:41:31Z"]
+      ]
+    }
+  },
+  {
+    "match": ["signinlogs", "svc-backup"],
+    "notes": "Detail on the one successful sign-in — no MFA challenge, conditional access did not apply.",
+    "response": {
+      "table": "SigninLogs",
+      "columns": ["TimeGenerated", "UserPrincipalName", "IPAddress", "ResultType", "ConditionalAccessStatus", "AuthenticationRequirement", "AppDisplayName", "ClientAppUsed"],
+      "rowCount": 1,
+      "truncated": false,
+      "rows": [
+        ["2026-05-11T03:31:42Z", "svc-backup@contoso.com", "45.95.169.184", "0", "notApplied", "singleFactorAuthentication", "Office 365 Exchange Online", "Other clients; IMAP4"]
+      ]
+    }
+  },
+  {
+    "match": ["officeactivity", "svc-backup"],
+    "notes": "Post-auth activity by svc-backup — 3 SharePoint file downloads from /sites/finance.",
+    "response": {
+      "table": "OfficeActivity",
+      "columns": ["TimeGenerated", "UserId", "Operation", "OfficeWorkload", "SourceFileName", "ClientIP"],
+      "rowCount": 3,
+      "truncated": false,
+      "rows": [
+        ["2026-05-11T03:33:02Z", "svc-backup@contoso.com", "FileDownloaded", "SharePoint", "Q1-Forecast.xlsx", "45.95.169.184"],
+        ["2026-05-11T03:34:18Z", "svc-backup@contoso.com", "FileDownloaded", "SharePoint", "Board-Deck-May.pptx", "45.95.169.184"],
+        ["2026-05-11T03:36:51Z", "svc-backup@contoso.com", "FileDownloaded", "SharePoint", "Customer-List-2026.csv", "45.95.169.184"]
+      ]
+    }
+  }
+]

@@ -1,0 +1,26 @@
+{
+  "name": "triage-agent",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "workspaces": [
+    "packages/*",
+    "apps/*"
+  ],
+  "scripts": {
+    "replay": "tsx apps/replay/src/index.ts",
+    "eval": "tsx apps/eval/src/index.ts",
+    "worker": "tsx apps/worker/src/index.ts",
+    "dev:web": "npm --workspace @triage/web run dev",
+    "typecheck": "tsc -b"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "devDependencies": {
+    "@anthropic-ai/claude-code": "^2.1.138",
+    "@types/node": "^22.10.0",
+    "tsx": "^4.19.2",
+    "typescript": "^5.7.2"
+  }
+}

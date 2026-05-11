@@ -1,0 +1,13 @@
+{
+  "name": "@triage/worker",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "dependencies": {
+    "@triage/agent-core": "*",
+    "@triage/db": "*",
+    "@triage/queue": "*",
+    "@triage/shared": "*",
+    "drizzle-orm": "^0.36.0"
+  }
+}

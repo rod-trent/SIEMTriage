@@ -1,0 +1,14 @@
+{
+  "name": "@triage/eval",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "bin": {
+    "triage-eval": "./src/index.ts"
+  },
+  "dependencies": {
+    "@triage/agent-core": "*",
+    "@triage/mcp-soc-tools": "*",
+    "@triage/shared": "*"
+  }
+}

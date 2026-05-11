@@ -1,0 +1,6 @@
+[
+  { "kind": "ip", "value": "45.95.169.184" },
+  { "kind": "account", "value": "svc-backup@contoso.com", "attributes": { "isServiceAccount": true, "mfaRegistered": false } },
+  { "kind": "account", "value": "admin@contoso.com" },
+  { "kind": "account", "value": "j.smith@contoso.com" }
+]

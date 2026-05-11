@@ -1,0 +1,4 @@
+[
+  { "kind": "account", "value": "alice@contoso.com", "attributes": { "objectId": "5f1e0a47-...-ce3a" } },
+  { "kind": "ip", "value": "73.45.118.22" }
+]
